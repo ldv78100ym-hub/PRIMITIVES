@@ -718,12 +718,12 @@
                 let n = randInt(2, 5);
                 let core = `${a === 1 ? '' : a}t ${b >= 0 ? '+' : '-'} ${Math.abs(b)}`;
                 return {
-                    statement: `En reconnaissant une forme \\( f(at+b) \\), déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\left(${core}\\right)^{${n}} \\\\]`,
+                    statement: `En reconnaissant une forme \\( f(at+b) \\), déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = \\left(${core}\\right)^{${n}} \\]`,
                     correction: `
                         ${RAPPEL_AX_B}
                         On pose \\( u(t) = ${core} \\), donc \\( u'(t) = ${a} \\).
                         On écrit \\( f(t) = \\dfrac{1}{${a}} \\times ${a}\\,u(t)^{${n}} \\) : c'est la forme \\( \\dfrac{1}{${a}}\\,u'u^{${n}} \\), de primitive \\( \\dfrac{1}{${a}} \\times \\dfrac{u^{${n+1}}}{${n+1}} \\) :
-                        \\\\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${a * (n + 1)}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${a * (n + 1)}} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${n + 1} \\times ${a}}{${a * (n + 1)}}\\,u(t)^{${n}} = f(t) \\) ✓</em>`,
                     f: (t) => Math.pow(a * t + b, n),
                     F: (t) => Math.pow(a * t + b, n + 1) / (a * (n + 1))
@@ -735,11 +735,11 @@
                 let b = randInt(1, 6);
                 let k = randInt(2, 6);
                 return {
-                    statement: `Soit \\( f \\) définie sur \\( I = \\left]-\\dfrac{${b}}{${a}}\,;+\\infty\\right[ \\) par : \\\\[ f(t) = \\dfrac{${k}}{${a}t + ${b}} \\\\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
+                    statement: `Soit \\( f \\) définie sur \\( I = \\left]-\\dfrac{${b}}{${a}}\,;+\\infty\\right[ \\) par : \\[ f(t) = \\dfrac{${k}}{${a}t + ${b}} \\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
                     correction: `
                         ${RAPPEL_AX_B}
                         Sur \\( I \\), on a \\( ${a}t + ${b} > 0 \\) : la fonction \\( \\ln \\) peut donc s'appliquer. Puisque \\( \\ln'(x) = \\dfrac{1}{x} \\), une primitive de \\( t \\mapsto \\dfrac{1}{${a}t+${b}} \\) est \\( t \\mapsto \\dfrac{1}{${a}}\\ln(${a}t+${b}) \\). En multipliant par \\( ${k} \\) :
-                        \\\\[ F(t) = \\dfrac{${k}}{${a}}\\ln\\left(${a}t + ${b}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{${k}}{${a}}\\ln\\left(${a}t + ${b}\\right) + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${k}}{${a}} \\times \\dfrac{${a}}{${a}t+${b}} = f(t) \\) ✓</em>`,
                     f: (t) => (a * t + b > 0) ? k / (a * t + b) : NaN,
                     F: (t) => (a * t + b > 0) ? (k / a) * Math.log(a * t + b) : NaN
@@ -753,11 +753,11 @@
                 let btex = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
                 let core = `${a === 1 ? '' : a}t ${btex}`;
                 return {
-                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de la fonction exponentielle composée : \\\\[ f(t) = ${k}\\,e^{${core}} \\\\]`,
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de la fonction exponentielle composée : \\[ f(t) = ${k}\\,e^{${core}} \\]`,
                     correction: `
                         ${RAPPEL_AX_B}
                         On pose \\( u(t) = ${core} \\), donc \\( u'(t) = ${a} \\). On écrit \\( f(t) = \\dfrac{${k}}{${a}} \\times ${a}\\,e^{u(t)} \\), forme \\( \\dfrac{${k}}{${a}}\\,u'e^{u} \\), de primitive \\( \\dfrac{${k}}{${a}}e^{u} \\) :
-                        \\\\[ F(t) = \\dfrac{${k}}{${a}}\\,e^{${core}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{${k}}{${a}}\\,e^{${core}} + C \\quad (C \\in \\mathbb{R}) \\]
                         ${a < 0 ? `<em>Lien physique : avec \\( a < 0 \\), c'est le modèle de la décroissance radioactive ou de la décharge d'un condensateur.</em>` : ``}`,
                     f: (t) => k * Math.exp(a * t + b),
                     F: (t) => (k / a) * Math.exp(a * t + b)
@@ -769,12 +769,12 @@
                 let n = randInt(2, 4);
                 let core = `t^{2} ${c >= 0 ? '+' : '-'} ${Math.abs(c)}`;
                 return {
-                    statement: `Reconnaître la forme \\( u'u^{n} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = 2t\\left(${core}\\right)^{${n}} \\\\]`,
+                    statement: `Reconnaître la forme \\( u'u^{n} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = 2t\\left(${core}\\right)^{${n}} \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = ${core} \\), donc \\( u'(t) = 2t \\) : le facteur \\( u' \\) est déjà présent !
                         La forme \\( u'u^{${n}} \\) admet pour primitive \\( \\dfrac{u^{${n+1}}}{${n+1}} \\) :
-                        \\\\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${n+1}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${n+1}} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${n + 1} \\times 2t}{${n + 1}}\\,u(t)^{${n}} = f(t) \\) ✓</em>`,
                     f: (t) => 2 * t * Math.pow(t * t + c, n),
                     F: (t) => Math.pow(t * t + c, n + 1) / (n + 1)
@@ -787,11 +787,11 @@
                 let k = randInt(2, 4);
                 let core = `t^{2} + ${p}t + ${q}`;
                 return {
-                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\dfrac{${k}\\left(2t + ${p}\\right)}{${core}} \\\\]`,
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = \\dfrac{${k}\\left(2t + ${p}\\right)}{${core}} \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = ${core} \\), donc \\( u'(t) = 2t + ${p} \\). Le discriminant de \\( u \\) vaut \\( ${p * p} - 4 \\times ${q} = ${p * p - 4 * q} < 0 \\) : \\( u(t) > 0 \\) pour tout \\( t \\), la forme \\( \\dfrac{u'}{u} \\) s'applique :
-                        \\\\[ F(t) = ${k}\\ln\\left(${core}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = ${k}\\ln\\left(${core}\\right) + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = ${k}\\,\\dfrac{u'(t)}{u(t)} = f(t) \\) ✓</em>`,
                     f: (t) => k * (2 * t + p) / (t * t + p * t + q),
                     F: (t) => k * Math.log(t * t + p * t + q)
@@ -801,11 +801,11 @@
             () => {
                 let k = randInt(2, 5);
                 return {
-                    statement: `Reconnaître la forme \\( u'u^{n} \\) avec \\( n = -2 \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\dfrac{${2 * k}\\,t}{\\left(t^{2}+1\\right)^{2}} \\\\]`,
+                    statement: `Reconnaître la forme \\( u'u^{n} \\) avec \\( n = -2 \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = \\dfrac{${2 * k}\\,t}{\\left(t^{2}+1\\right)^{2}} \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = t^{2}+1 \\), donc \\( u'(t) = 2t \\). Ici \\( f(t) = ${k}\\,u'(t)\\,u(t)^{-2} \\) : c'est la forme \\( u'u^{n} \\) avec \\( n = -2 \\), de primitive \\( \\dfrac{u^{-1}}{-1} = -\\dfrac{1}{u} \\) :
-                        \\\\[ F(t) = -\\dfrac{${k}}{t^{2}+1} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = -\\dfrac{${k}}{t^{2}+1} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = -${k} \\times \\left(-\\dfrac{2t}{(t^{2}+1)^{2}}\\right) = f(t) \\) ✓</em>`,
                     f: (t) => (2 * k * t) / Math.pow(t * t + 1, 2),
                     F: (t) => -k / (t * t + 1)
@@ -815,11 +815,11 @@
             () => {
                 let k = randInt(2, 6);
                 return {
-                    statement: `Reconnaître la forme \\( u'e^{u} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\,e^{t^{2}} \\\\]`,
+                    statement: `Reconnaître la forme \\( u'e^{u} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = ${k}\\,t\\,e^{t^{2}} \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'e^{u} \\) admet pour primitive \\( e^{u} \\) :
-                        \\\\[ F(t) = \\dfrac{${k}}{2}\\,e^{t^{2}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{${k}}{2}\\,e^{t^{2}} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${k}}{2} \\times 2t\\,e^{t^{2}} = f(t) \\) ✓</em>`,
                     f: (t) => k * t * Math.exp(t * t),
                     F: (t) => (k / 2) * Math.exp(t * t)
@@ -829,11 +829,11 @@
             () => {
                 let k = randInt(2, 6);
                 return {
-                    statement: `Reconnaître la forme \\( u'\\cos u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\cos\\left(t^{2}\\right) \\\\]`,
+                    statement: `Reconnaître la forme \\( u'\\cos u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = ${k}\\,t\\cos\\left(t^{2}\\right) \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'\\cos u \\) admet pour primitive \\( \\sin u \\) :
-                        \\\\[ F(t) = \\dfrac{${k}}{2}\\sin\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{${k}}{2}\\sin\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${k}}{2} \\times 2t\\cos(t^{2}) = f(t) \\) ✓</em>`,
                     f: (t) => k * t * Math.cos(t * t),
                     F: (t) => (k / 2) * Math.sin(t * t)
@@ -843,11 +843,11 @@
             () => {
                 let k = randInt(2, 6);
                 return {
-                    statement: `Reconnaître la forme \\( u'\\sin u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\sin\\left(t^{2}\\right) \\\\]`,
+                    statement: `Reconnaître la forme \\( u'\\sin u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = ${k}\\,t\\sin\\left(t^{2}\\right) \\]`,
                     correction: `
                         ${RAPPEL_U}
                         On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'\\sin u \\) admet pour primitive \\( -\\cos u \\) :
-                        \\\\[ F(t) = -\\dfrac{${k}}{2}\\cos\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = -\\dfrac{${k}}{2}\\cos\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = -\\dfrac{${k}}{2} \\times 2t \\times \\left(-\\sin(t^{2})\\right) = f(t) \\) ✓</em>`,
                     f: (t) => k * t * Math.sin(t * t),
                     F: (t) => -(k / 2) * Math.cos(t * t)
@@ -858,12 +858,12 @@
                 let w = randInt(1, 3);
                 let wt = w === 1 ? '' : w;
                 return {
-                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\cos^{2}\\left(${wt}t\\right) \\\\]`,
+                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = \\cos^{2}\\left(${wt}t\\right) \\]`,
                     correction: `
                         ${RAPPEL_LIN}
                         Étape 1 — Linéarisation : \\( \\cos^{2}(x) = \\dfrac{1+\\cos(2x)}{2} \\), donc \\( f(t) = \\dfrac{1+\\cos(${2 * w}t)}{2} \\).
                         Étape 2 — Intégration terme à terme : une primitive de \\( \\dfrac{1}{2} \\) est \\( \\dfrac{t}{2} \\) ; avec \\( a = ${2 * w} \\neq 0 \\), une primitive de \\( \\dfrac{1}{2}\\cos(${2 * w}t) \\) est \\( \\dfrac{1}{2} \\times \\dfrac{1}{${2 * w}}\\sin(${2 * w}t) \\).
-                        \\\\[ F(t) = \\dfrac{t}{2} + \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{t}{2} + \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Lien physique : la valeur moyenne de \\( \\cos^{2} \\) sur une période vaut \\( \\dfrac{1}{2} \\) — c'est la clé de la puissance active d'un dipôle en régime sinusoïdal.</em>`,
                     f: (t) => Math.pow(Math.cos(w * t), 2),
                     F: (t) => t / 2 + Math.sin(2 * w * t) / (4 * w)
@@ -874,12 +874,12 @@
                 let w = randInt(1, 3);
                 let wt = w === 1 ? '' : w;
                 return {
-                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\sin^{2}\\left(${wt}t\\right) \\\\]`,
+                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = \\sin^{2}\\left(${wt}t\\right) \\]`,
                     correction: `
                         ${RAPPEL_LIN}
                         Étape 1 — Linéarisation : \\( \\sin^{2}(x) = \\dfrac{1-\\cos(2x)}{2} \\), donc \\( f(t) = \\dfrac{1-\\cos(${2 * w}t)}{2} \\).
                         Étape 2 — Intégration terme à terme : une primitive de \\( \\dfrac{1}{2} \\) est \\( \\dfrac{t}{2} \\) ; une primitive de \\( -\\dfrac{1}{2}\\cos(${2 * w}t) \\) est \\( -\\dfrac{1}{2} \\times \\dfrac{1}{${2 * w}}\\sin(${2 * w}t) \\).
-                        \\\\[ F(t) = \\dfrac{t}{2} - \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = \\dfrac{t}{2} - \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{1}{2} - \\dfrac{${2 * w}\\cos(${2 * w}t)}{${4 * w}} = \\dfrac{1-\\cos(${2 * w}t)}{2} = f(t) \\) ✓</em>`,
                     f: (t) => Math.pow(Math.sin(w * t), 2),
                     F: (t) => t / 2 - Math.sin(2 * w * t) / (4 * w)
@@ -890,14 +890,14 @@
                 let y0 = randInt(1, 6);
                 let Cst = y0 - 1;
                 return {
-                    statement: `Déterminer l'unique primitive \\( F \\) sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = (2t+1)\\,e^{t^{2}+t} \\\\] qui vérifie la condition initiale \\( F(0) = ${y0} \\).`,
+                    statement: `Déterminer l'unique primitive \\( F \\) sur \\(\\mathbb{R}\\) de : \\[ f(t) = (2t+1)\\,e^{t^{2}+t} \\] qui vérifie la condition initiale \\( F(0) = ${y0} \\).`,
                     correction: `
                         ${RAPPEL_CI}
                         ${RAPPEL_U}
                         1. Forme générale : on pose \\( u(t) = t^{2}+t \\), donc \\( u'(t) = 2t+1 \\) (présent !). La forme \\( u'e^{u} \\) admet pour primitive \\( e^{u} \\) :
-                        \\\\[ F(t) = e^{t^{2}+t} + C \\\\]
+                        \\[ F(t) = e^{t^{2}+t} + C \\]
                         2. Condition initiale : \\( F(0) = e^{0} + C = 1 + C = ${y0} \\), donc \\( C = ${Cst} \\).
-                        \\\\[ F(t) = e^{t^{2}+t} ${Cst >= 0 ? '+' : '-'} ${Math.abs(Cst)} \\\\]`,
+                        \\[ F(t) = e^{t^{2}+t} ${Cst >= 0 ? '+' : '-'} ${Math.abs(Cst)} \\]`,
                     f: (t) => (2 * t + 1) * Math.exp(t * t + t),
                     F: (t) => Math.exp(t * t + t) + Cst
                 };
@@ -907,7 +907,7 @@
                 let a = randInt(2, 4);
                 let k = randInt(1, 5);
                 return {
-                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${a}t - ${k}\\,e^{-t} \\\\]`,
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\[ f(t) = ${a}t - ${k}\\,e^{-t} \\]`,
                     correction: `
                         <div class="pedagogy-box">
                             <span class="pedagogy-title">Linéarité + forme f(at+b)</span>
@@ -915,7 +915,7 @@
                         </div>
                         - Primitive de \\( ${a}t \\) : \\( \\dfrac{${a}}{2}t^{2} \\)<br>
                         - Primitive de \\( -${k}e^{-t} \\) : puisque \\( \\left(e^{-t}\\right)' = -e^{-t} \\), une primitive de \\( e^{-t} \\) est \\( -e^{-t} \\), donc celle de \\( -${k}e^{-t} \\) est \\( ${k}e^{-t} \\)<br>
-                        \\\\[ F(t) = \\dfrac{${a}}{2}t^{2} + ${k}e^{-t} + C \\quad (C \\in \\mathbb{R}) \\\\]`,
+                        \\[ F(t) = \\dfrac{${a}}{2}t^{2} + ${k}e^{-t} + C \\quad (C \\in \\mathbb{R}) \\]`,
                     f: (t) => a * t - k * Math.exp(-t),
                     F: (t) => (a / 2) * t * t + k * Math.exp(-t)
                 };
@@ -924,14 +924,14 @@
             () => {
                 let k = randInt(2, 8);
                 return {
-                    statement: `Soit \\( f \\) définie sur \\( I = \\left]0\,;+\\infty\\right[ \\) par : \\\\[ f(t) = \\dfrac{${k}}{t} \\\\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
+                    statement: `Soit \\( f \\) définie sur \\( I = \\left]0\,;+\\infty\\right[ \\) par : \\[ f(t) = \\dfrac{${k}}{t} \\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
                     correction: `
                         <div class="pedagogy-box">
                             <span class="pedagogy-title">Fonction logarithme népérien (Terminale STI2D)</span>
                             La fonction \\( \\ln \\) est la primitive de \\( t \\mapsto \\dfrac{1}{t} \\) sur \\( \\left]0\,;+\\infty\\right[ \\) qui s'annule en \\( 1 \\).
                         </div>
                         Par linéarité, une primitive de \\( f \\) est \\( t \\mapsto ${k}\\ln(t) \\) :
-                        \\\\[ F(t) = ${k}\\ln(t) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        \\[ F(t) = ${k}\\ln(t) + C \\quad (C \\in \\mathbb{R}) \\]
                         <em>Vérification : \\( F'(t) = \\dfrac{${k}}{t} = f(t) \\) ✓</em>`,
                     f: (t) => (t > 0) ? k / t : NaN,
                     F: (t) => (t > 0) ? k * Math.log(t) : NaN
