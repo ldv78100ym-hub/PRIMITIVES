@@ -31,6 +31,7 @@
             --act2-color: #a04000;
             --act3-color: #1e8449;
             --act4-color: #6c3483;
+            --var-color: #b7791f;
             --line-height: 1.6;
             --letter-spacing: 0;
             --word-spacing: 0;
@@ -63,6 +64,7 @@
             --act2-color: #00ff00;
             --act3-color: #ffff00;
             --act4-color: #ff6600;
+            --var-color: #00ccff;
             --focus-outline: 4px solid #ffff00;
             --focus-offset: 0;
         }
@@ -79,6 +81,7 @@
             --act2-color: #8b4513;
             --act3-color: #006400;
             --act4-color: #4b0082;
+            --var-color: #8b6508;
         }
 
         * {
@@ -750,7 +753,7 @@
     <main id="main-content" class="main-content">
         <div class="header">
             <h1>Cartographie des Ressources Mathématiques</h1>
-            <p class="subtitle">Primitives & Méthode d'Euler — 1ère STI2D et 1ère STL</p>
+            <p class="subtitle">Primitives & Méthode d'Euler — 1ère et Terminale STI2D / STL (programme 2019, spécialité physique-chimie et mathématiques)</p>
             <div class="drag-hint">🖱️ Cliquez et déplacez les nœuds pour réorganiser le graphe</div>
             <p><small>Tab pour naviguer, Entrée pour ouvrir, Flèches pour déplacer un nœud sélectionné</small></p>
         </div>
@@ -765,7 +768,7 @@
             </div>
 
             <canvas id="graphCanvas" width="900" height="700" role="img" 
-                    aria-label="Graphe interactif avec 5 nœuds déplaçables. Cours au centre, Activités 1-4 autour.">
+                    aria-label="Graphe interactif avec 6 nœuds déplaçables. Cours au centre, Activités 1-4 et Variations autour.">
                 Votre navigateur ne supporte pas le canvas. Utilisez la liste textuelle ci-dessous.
             </canvas>
 
@@ -788,7 +791,7 @@
                 <li class="resource-item" style="border-color: var(--cours-color);" tabindex="0" 
                     onfocus="showPopupFromList(0)" onkeydown="handleListKey(event, 0)">
                     <a href="COURS.html" class="resource-link">COURS.html - Cours Complet</a>
-                    <p><strong>Contenu :</strong> Définitions, théorèmes d'existence et unicité, opérations sur les primitives (linéarité), formules usuelles pour Première et Terminale.</p>
+                    <p><strong>Contenu :</strong> Définitions, théorèmes d'existence et unicité, opérations sur les primitives (linéarité), formules usuelles pour la Première, puis sections 5 à 11 de Terminale STI2D : f(ax+b), formes u'·f(u), linéarisation de cos²/sin², lien primitive-intégrale, cinématique.</p>
                     <p><strong>Fonctionnalités :</strong> Accessibilité (dyslexie/contraste), laboratoire interactif, générateur de polynômes aléatoires, visualisation aire/primitive.</p>
                 </li>
 
@@ -809,15 +812,22 @@
                 <li class="resource-item" style="border-color: var(--act3-color);" tabindex="0"
                     onfocus="showPopupFromList(3)" onkeydown="handleListKey(event, 3)">
                     <a href="ACTIVITE_03.html" class="resource-link">ACTIVITE_03.html - Entraînement</a>
-                    <p><strong>Contenu :</strong> 25 types d'exercices pour déterminer des primitives : constantes, polynômes, trigonométrie, conditions initiales (problèmes de Cauchy).</p>
-                    <p><strong>Fonctionnalités :</strong> 25 types d'exercices, corrections détaillées LaTeX, graphes comparatifs f/F, générateur aléatoire infini.</p>
+                    <p><strong>Contenu :</strong> 39 familles d'exercices pour déterminer des primitives : constantes, polynômes, trigonométrie, conditions initiales (problèmes de Cauchy) en Première, plus les formes du programme de Terminale STI2D : f(ax+b), u'u^n, u'/u, u'e^u, u'cos u, u'sin u, linéarisation de cos²/sin².</p>
+                    <p><strong>Fonctionnalités :</strong> Filtre de niveau (1ère / Terminale STI2D), corrections détaillées LaTeX, graphes comparatifs f/F, générateur aléatoire infini.</p>
                 </li>
 
                 <li class="resource-item" style="border-color: var(--act4-color);" tabindex="0"
                     onfocus="showPopupFromList(4)" onkeydown="handleListKey(event, 4)">
                     <a href="ACTIVITE_04.html" class="resource-link">ACTIVITE_04.html - Famille de primitives</a>
-                    <p><strong>Contenu :</strong> Visualisation simultanée de plusieurs primitives d'une même fonction. Démonstration interactive que les primitives diffèrent d'une constante.</p>
-                    <p><strong>Fonctionnalités :</strong> Multi-courbes simultanées, saisie fonction personnalisée, tableau de valeurs, constantes modifiables.</p>
+                    <p><strong>Contenu :</strong> Visualisation simultanée de plusieurs primitives d'une même fonction. Démonstration interactive que les primitives diffèrent d'une constante. Boutons d'exemples Terminale STI2D : 2x·cos(x²), 2x·e^(x²), 2x·(x²+1)².</p>
+                    <p><strong>Fonctionnalités :</strong> Multi-courbes simultanées, saisie fonction personnalisée, exemples prêts à l'emploi (formes u'·f(u)), tableau de valeurs, constantes modifiables.</p>
+                </li>
+
+                <li class="resource-item" style="border-color: var(--var-color);" tabindex="0"
+                    onfocus="showPopupFromList(5)" onkeydown="handleListKey(event, 5)">
+                    <a href="PRIMITIVES_VARIATIONS.html" class="resource-link">PRIMITIVES_VARIATIONS.html - Variations d'une primitive</a>
+                    <p><strong>Contenu :</strong> Exercice dynamique : à partir du signe de f (trinôme), dresser le tableau de variations de la primitive F, puis déterminer analytiquement l'unique primitive vérifiant une condition initiale (calculs exacts en fractions).</p>
+                    <p><strong>Fonctionnalités :</strong> Générateur aléatoire, tableau de variations type tkz-tab, courbes f/F, suivi de réponses élève (fichier JSON), mode accessibilité (dyslexie/malvoyants).</p>
                 </li>
             </ul>
         </div>
@@ -845,6 +855,10 @@
                     <div class="legend-color" style="background: var(--act4-color);" aria-hidden="true"></div>
                     <span>Activité 4 : Famille de primitives</span>
                 </li>
+                <li class="legend-item" tabindex="0" onclick="focusNode('var')" onkeydown="if(event.key==='Enter')focusNode('var')">
+                    <div class="legend-color" style="background: var(--var-color);" aria-hidden="true"></div>
+                    <span>Variations d'une primitive</span>
+                </li>
             </ul>
         </div>
 
@@ -867,7 +881,8 @@
             act1: { x: 450, y: 150 },
             act2: { x: 650, y: 250 },
             act3: { x: 250, y: 250 },
-            act4: { x: 450, y: 550 }
+            act4: { x: 450, y: 550 },
+            var: { x: 250, y: 550 }
         };
 
         const nodes = [
@@ -880,9 +895,9 @@
                 radius: 55,
                 color: 'var(--cours-color)',
                 type: 'Cours complet',
-                summary: 'Ressource principale couvrant les définitions, théorèmes d\'existence et unicité, opérations sur les primitives (linéarité), et formules usuelles pour les classes de Première et Terminale.',
+                summary: 'Ressource principale couvrant les définitions, théorèmes d\'existence et unicité, opérations sur les primitives (linéarité) et formules usuelles, puis le programme de Terminale STI2D (spécialité PCM) : primitives de f(ax+b), formes u\'f(u) (u\'u^n, u\'/u, u\'e^u, u\'cos u, u\'sin u), linéarisation de cos²/sin², théorème fondamental du calcul intégral, valeur moyenne et lien cinématique (v=x\', a=v\').',
                 features: ['Accessibilité (dyslexie/contraste)', 'Laboratoire interactif', 'Générateur de polynômes aléatoires', 'Visualisation aire/primitive'],
-                mathLevel: 'Première & Terminale',
+                mathLevel: '1ère & Terminale STI2D',
                 isDragging: false
             },
             {
@@ -922,9 +937,9 @@
                 radius: 45,
                 color: 'var(--act3-color)',
                 type: 'Entraînement',
-                summary: 'Générateur de 25 types d\'exercices différents pour s\'entraîner à déterminer des primitives : constantes, polynômes de tous degrés, fonctions trigonométriques, conditions initiales (problèmes de Cauchy).',
-                features: ['25 types d\'exercices', 'Corrections détaillées LaTeX', 'Graphes comparatifs f/F', 'Générateur aléatoire infini'],
-                mathLevel: 'Première',
+                summary: 'Générateur de 39 familles d\'exercices pour s\'entraîner à déterminer des primitives : constantes, polynômes, fonctions trigonométriques, conditions initiales (problèmes de Cauchy), et en Terminale STI2D : f(ax+b), u\'u^n, u\'/u, u\'e^u, u\'cos u, u\'sin u, linéarisation de cos²(ωt)/sin²(ωt). Filtre par niveau : 1ère STI2D ou Terminale STI2D.',
+                features: ['39 familles d\'exercices', 'Filtre de niveau (1ère / Terminale)', 'Corrections détaillées LaTeX', 'Graphes comparatifs f/F', 'Générateur aléatoire infini'],
+                mathLevel: '1ère & Terminale STI2D',
                 isDragging: false
             },
             {
@@ -937,8 +952,22 @@
                 color: 'var(--act4-color)',
                 type: 'Famille de primitives',
                 summary: 'Visualisation simultanée de plusieurs primitives d\'une même fonction (différentes constantes d\'intégration). Démonstration interactive que les primitives diffèrent d\'une constante avec saisie de fonction personnalisée possible.',
-                features: ['Multi-courbes simultanées', 'Saisie fonction personnalisée', 'Tableau de valeurs', 'Constantes modifiables'],
-                mathLevel: 'Première & Terminale',
+                features: ['Multi-courbes simultanées', 'Saisie fonction personnalisée', 'Exemples Terminale STI2D (formes u\'f(u))', 'Tableau de valeurs', 'Constantes modifiables'],
+                mathLevel: '1ère & Terminale STI2D',
+                isDragging: false
+            },
+            {
+                id: 'var',
+                label: 'Variations',
+                file: 'PRIMITIVES_VARIATIONS.html',
+                x: 250,
+                y: 550,
+                radius: 45,
+                color: 'var(--var-color)',
+                type: 'Exercice dynamique',
+                summary: 'Exercice dynamique : à partir du signe de f (trinôme), dresser le tableau de variations de la primitive F, puis déterminer analytiquement l\'unique primitive vérifiant une condition initiale, avec calculs exacts en fractions. Application directe du lien entre le signe de f et les variations de F.',
+                features: ['Générateur aléatoire', 'Tableau de variations', 'Fractions exactes', 'Suivi JSON élève', 'Mode accessible'],
+                mathLevel: '1ère & Terminale STI2D',
                 isDragging: false
             }
         ];
@@ -949,7 +978,9 @@
             { from: 'cours', to: 'act3', label: 'Exercices' },
             { from: 'cours', to: 'act4', label: 'Généralise' },
             { from: 'act1', to: 'act2', label: 'Suite' },
-            { from: 'act2', to: 'act4', label: 'Prolonge' }
+            { from: 'act2', to: 'act4', label: 'Prolonge' },
+            { from: 'cours', to: 'var', label: 'Applique' },
+            { from: 'act3', to: 'var', label: 'Prolonge' }
         ];
 
         // Variables d'état
@@ -1463,29 +1494,44 @@
         });
 
         function navigateNodes(direction) {
-            const positions = [
-                { id: 'act1', x: 450, y: 150 },
-                { id: 'act3', x: 250, y: 250 },
-                { id: 'cours', x: 450, y: 350 },
-                { id: 'act2', x: 650, y: 250 },
-                { id: 'act4', x: 450, y: 550 }
-            ];
-
-            if (focusedNodeIndex === -1) {
-                focusedNodeIndex = 2;
-            } else {
-                switch(direction) {
-                    case 'ArrowUp': focusedNodeIndex = 0; break;
-                    case 'ArrowLeft': focusedNodeIndex = 1; break;
-                    case 'ArrowRight': focusedNodeIndex = 3; break;
-                    case 'ArrowDown': focusedNodeIndex = 4; break;
-                }
+            // Navigation directionnelle générique : depuis le nœud survolé,
+            // on cherche le nœud le plus proche dans la direction de la flèche.
+            let origin = hoveredNode;
+            if (!origin) {
+                origin = nodes.find(n => n.id === 'cours') || nodes[0];
             }
 
-            const targetId = positions[focusedNodeIndex].id;
-            hoveredNode = nodes.find(n => n.id === targetId);
-            
-            if (hoveredNode) {
+            const vectors = {
+                'ArrowUp': { dx: 0, dy: -1 },
+                'ArrowDown': { dx: 0, dy: 1 },
+                'ArrowLeft': { dx: -1, dy: 0 },
+                'ArrowRight': { dx: 1, dy: 0 }
+            };
+            const v = vectors[direction];
+            if (!v) return;
+
+            let best = null;
+            let bestScore = -Infinity;
+
+            nodes.forEach(node => {
+                if (node === origin) return;
+                const vx = node.x - origin.x;
+                const vy = node.y - origin.y;
+                // Produit scalaire : composante dans la direction demandée
+                const forward = vx * v.dx + vy * v.dy;
+                // Produit vectoriel (2D) : distance latérale
+                const lateral = Math.abs(vx * v.dy - vy * v.dx);
+                if (forward <= 10) return; // ignorer les nœuds derrière ou trop proches
+                // On privilégie ce qui est devant, en pénalisant l'écart latéral
+                const score = forward - 2.5 * lateral;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = node;
+                }
+            });
+
+            if (best) {
+                hoveredNode = best;
                 showPopup(hoveredNode, hoveredNode.x, hoveredNode.y);
                 draw();
             }
@@ -1493,8 +1539,7 @@
 
         canvas.addEventListener('focus', () => {
             if (!hoveredNode) {
-                hoveredNode = nodes[2];
-                focusedNodeIndex = 2;
+                hoveredNode = nodes.find(n => n.id === 'cours') || nodes[0];
                 showPopup(hoveredNode, hoveredNode.x, hoveredNode.y);
                 draw();
             }
@@ -1560,24 +1605,3 @@
     var w=Math.ceil(((t-ys)/86400000+1)/7);
     var P=["total",String(y),y+"-"+m,y+"-W"+String(w).padStart(2,"0"),y+"-"+m+"-"+j];
     var U="https://countapi.mileshilliard.com/api/v1/hit/";
-    for(var a=0;a<3;a++)for(var b2=0;b2<5;b2++)
-      fetch(U+B+"_"+IDS[a]+"_"+P[b2]).catch(function(){});
-    try{
-      var L=window.localStorage;
-      var did=L.getItem(B+"_did");
-      if(!did){
-        var h=function(){try{var o=new Uint8Array(1);crypto.getRandomValues(o);return String("0"+o[0].toString(16)).slice(-2);}catch(e){return String("0"+Math.floor(Math.random()*256).toString(16)).slice(-2);}};
-        did=h()+h();
-        L.setItem(B+"_did",did);
-      }
-      var bk="D"+String(parseInt(did.slice(0,2),16)%64).padStart(2,"0");
-      fetch(U+B+"_"+bk).catch(function(){});
-      fetch(U+B+"_"+bk+"_"+y).catch(function(){});
-      fetch(U+B+"_"+bk+"_"+y+"-"+m).catch(function(){});
-      fetch(U+B+"_"+bk+"_"+y+"-"+m+"-"+j).catch(function(){});
-    }catch(e){}
-  }catch(e){}
-})();
-</script>
-</body>
-</html>

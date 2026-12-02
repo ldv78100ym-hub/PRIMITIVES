@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entraînement : Détermination de Primitives (STI2D)</title>
+    <title>Entraînement : Détermination de Primitives (1ère & Terminale STI2D)</title>
     
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
@@ -82,6 +82,44 @@
         #newExoBtn { background-color: var(--accent); }
         #correctionBtn { background-color: var(--success); }
 
+        .level-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #eaf2f8;
+            border-radius: 8px;
+            border: 1px dashed var(--accent);
+        }
+        .level-bar strong { color: var(--primary); }
+
+        .level-btn {
+            background-color: var(--secondary);
+            padding: 8px 18px;
+            font-size: 0.95em;
+        }
+        .level-btn:hover { background-color: var(--primary); }
+        .level-btn.active {
+            background-color: var(--accent);
+            border: 2px solid var(--primary);
+            transform: none;
+        }
+
+        /* Modale Droits d'auteur (même style que la correction) */
+        #copyrightModal {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center; align-items: center;
+            z-index: 1001;
+        }
+        #copyrightModal .modal-content { text-align: left; }
+        #copyrightModal ul { margin-left: 1.5rem; }
+        #copyrightModal li { margin-bottom: 0.6rem; }
+
         /* Modal / Popup */
         .modal-overlay {
             display: none;
@@ -156,9 +194,21 @@
 </head>
 <body>
 
-    <h1>Entraînement : Primitives (Spécialité STI2D)</h1>
+    <h1>Entraînement : Primitives (1ère &amp; Terminale STI2D)</h1>
+
+    <p style="text-align: center; max-width: 800px;">
+        <a href="index.html" style="color: var(--primary); font-weight: bold; text-decoration: none; border: 1px solid var(--primary); padding: 5px 12px; border-radius: 4px;">🗂️ Carte des ressources</a>
+        &nbsp;
+        <button id="copyrightBtn" style="background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; border-radius: 4px; font-size: 0.85em;">⚖️ Droits d'auteur</button>
+    </p>
 
     <div class="container">
+        <div class="level-bar">
+            <strong>Niveau :</strong>
+            <button class="level-btn active" data-level="all">Tous</button>
+            <button class="level-btn" data-level="prem">1ère STI2D</button>
+            <button class="level-btn" data-level="term">Terminale STI2D</button>
+        </div>
         <h2>Exercice</h2>
         <div id="exercise-content" class="exercise-box">
             </div>
@@ -166,6 +216,23 @@
         <div class="btn-group">
             <button id="newExoBtn">Générer un nouvel exercice aléatoire</button>
             <button id="correctionBtn" style="display:none;">Afficher la correction détaillée</button>
+        </div>
+    </div>
+
+    <div id="copyrightModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeCopyright">&times;</button>
+            <h2 style="color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px;">⚖️ Droits d'Auteur et Licence d'Utilisation</h2>
+            <p><strong>Auteur :</strong> Yann Merdy (<a href="mailto:yann.merdy@gmail.com" style="color: var(--accent);">yann.merdy@gmail.com</a>) - Mars 2026</p>
+            <p style="color: var(--accent); font-weight: bold;">Licence d'Utilisation Non Commerciale</p>
+            <p>Ce code HTML/CSS/JavaScript ainsi que le contenu généré par l'application ("Entraînement : Primitives") sont la propriété intellectuelle exclusive de l'auteur, Yann Merdy.</p>
+            <h3>Conditions :</h3>
+            <ul>
+                <li><strong>Utilisation Privée et Éducative (Autorisée) :</strong> uniquement à des fins personnelles, éducatives et non lucratives.</li>
+                <li><strong>Utilisation Commerciale (Interdite) :</strong> toute utilisation, distribution ou reproduction à des fins commerciales est strictement interdite sans accord écrit préalable de l'auteur.</li>
+                <li><strong>Attribution :</strong> conserver la mention de l'auteur et la présente notice.</li>
+            </ul>
+            <p style="font-style: italic; font-size: 0.9em;">Pour toute demande d'utilisation commerciale ou de licence spécifique, veuillez contacter l'auteur à l'adresse indiquée ci-dessus.</p>
         </div>
     </div>
 
@@ -214,24 +281,42 @@
         const RAPPEL_POLY = `
             <div class="pedagogy-box">
                 <span class="pedagogy-title">Propriété (Primitives d'un polynôme)</span>
-                Pour tout entier naturel \( n \), la fonction \( t \mapsto t^n \) admet pour primitives sur \( \\mathbb{R} \) les fonctions de la forme \( t \mapsto \\dfrac{t^{n+1}}{n+1} + C \), avec \( C \\in \\mathbb{R} \).<br>
+                Pour tout entier naturel \\( n \\), la fonction \\( t \\mapsto t^n \\) admet pour primitives sur \\( \\mathbb{R} \\) les fonctions de la forme \\( t \\mapsto \\dfrac{t^{n+1}}{n+1} + C \\), avec \\( C \\in \\mathbb{R} \\).<br>
                 <em>Règle de linéarité :</em> La primitive d'une somme est la somme des primitives.
             </div>`;
         const RAPPEL_TRIG_COS = `
             <div class="pedagogy-box">
                 <span class="pedagogy-title">Théorème (Fonctions sinusoïdales)</span>
-                Si \( f(t) = A \\cos(\\omega t + \\varphi) \) avec \( \\omega \\neq 0 \), alors les primitives de \( f \) sur \( \\mathbb{R} \) sont de la forme \( F(t) = \\dfrac{A}{\\omega} \\sin(\\omega t + \\varphi) + C \).
+                Si \\( f(t) = A \\cos(\\omega t + \\varphi) \\) avec \\( \\omega \\neq 0 \\), alors les primitives de \\( f \\) sur \\( \\mathbb{R} \\) sont de la forme \\( F(t) = \\dfrac{A}{\\omega} \\sin(\\omega t + \\varphi) + C \\).
             </div>`;
         const RAPPEL_TRIG_SIN = `
             <div class="pedagogy-box">
                 <span class="pedagogy-title">Théorème (Fonctions sinusoïdales)</span>
-                Si \( f(t) = A \\sin(\\omega t + \\varphi) \) avec \( \\omega \\neq 0 \), alors les primitives de \( f \) sur \( \\mathbb{R} \) sont de la forme \( F(t) = -\\dfrac{A}{\\omega} \\cos(\\omega t + \\varphi) + C \).
+                Si \\( f(t) = A \\sin(\\omega t + \\varphi) \\) avec \\( \\omega \\neq 0 \\), alors les primitives de \\( f \\) sur \\( \\mathbb{R} \\) sont de la forme \\( F(t) = -\\dfrac{A}{\\omega} \\cos(\\omega t + \\varphi) + C \\).
             </div>`;
         const RAPPEL_CI = `
             <div class="pedagogy-box">
                 <span class="pedagogy-title">Définition et Théorème (Problème de Cauchy)</span>
                 Deux primitives d'une même fonction diffèrent d'une constante. <br>
-                Pour une fonction \( f \) donnée, et deux réels \( t_0 \) et \( y_0 \), il existe une <strong>unique</strong> primitive \( F \) vérifiant la condition initiale \( F(t_0) = y_0 \). Cette condition permet de déterminer la valeur exacte de la constante \( C \).
+                Pour une fonction \\( f \\) donnée, et deux réels \\( t_0 \\) et \\( y_0 \\), il existe une <strong>unique</strong> primitive \\( F \\) vérifiant la condition initiale \\( F(t_0) = y_0 \\). Cette condition permet de déterminer la valeur exacte de la constante \\( C \\).
+            </div>`;
+
+        // Rappels spécifiques au programme de TERMINALE STI2D (spécialité physique-chimie et mathématiques)
+        const RAPPEL_AX_B = `
+            <div class="pedagogy-box">
+                <span class="pedagogy-title">Théorème (primitive de t ↦ f(at+b) — Terminale STI2D)</span>
+                Si \\( F \\) est une primitive de \\( f \\) sur un intervalle \\( I \\), alors pour tout réel \\( a \\neq 0 \\) et tout réel \\( b \\), une primitive sur \\( I \\) de \\( t \\mapsto f(at+b) \\) est \\( t \\mapsto \\dfrac{1}{a}F(at+b) \\).
+            </div>`;
+        const RAPPEL_U = `
+            <div class="pedagogy-box">
+                <span class="pedagogy-title">Théorème (primitive de u'·f(u) — Terminale STI2D)</span>
+                Si \\( u \\) est dérivable sur \\( I \\) et \\( F \\) une primitive de \\( f \\), une primitive de \\( t \\mapsto u'(t)\\,f(u(t)) \\) est \\( t \\mapsto F(u(t)) \\).<br>
+                Formes à reconnaître : \\( u'u^{n} \\to \\dfrac{u^{n+1}}{n+1} \\) ; \\( \\dfrac{u'}{u} \\to \\ln(u) \\) ; \\( \\dfrac{u'}{u^{2}} \\to -\\dfrac{1}{u} \\) ; \\( u'e^{u} \\to e^{u} \\) ; \\( u'\\cos u \\to \\sin u \\) ; \\( u'\\sin u \\to -\\cos u \\).
+            </div>`;
+        const RAPPEL_LIN = `
+            <div class="pedagogy-box">
+                <span class="pedagogy-title">Linéarisation (formules de duplication — Terminale STI2D)</span>
+                \\( \\cos^{2}(x) = \\dfrac{1+\\cos(2x)}{2} \\) et \\( \\sin^{2}(x) = \\dfrac{1-\\cos(2x)}{2} \\). On linéarise d'abord, puis on intègre terme à terme.
             </div>`;
 
         // --- Définition des types d'exercices ---
@@ -623,7 +708,239 @@
             }
         ];
 
+        // --- Exercices de TERMINALE STI2D (spécialité physique-chimie et mathématiques) ---
+        // Formes attendues par le programme officiel : f(at+b), u'u^n (n entier relatif), u'/u, u'e^u, u'cos u, u'sin u, linéarisation de cos² et sin², conditions initiales.
+        const termExercises = [
+            // T1. (at+b)^n — forme f(at+b)
+            () => {
+                let a = randInt(2, 4) * (Math.random() < 0.4 ? -1 : 1);
+                let b = randInt(-5, 5);
+                let n = randInt(2, 5);
+                let core = `${a === 1 ? '' : a}t ${b >= 0 ? '+' : '-'} ${Math.abs(b)}`;
+                return {
+                    statement: `En reconnaissant une forme \\( f(at+b) \\), déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\left(${core}\\right)^{${n}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_AX_B}
+                        On pose \\( u(t) = ${core} \\), donc \\( u'(t) = ${a} \\).
+                        On écrit \\( f(t) = \\dfrac{1}{${a}} \\times ${a}\\,u(t)^{${n}} \\) : c'est la forme \\( \\dfrac{1}{${a}}\\,u'u^{${n}} \\), de primitive \\( \\dfrac{1}{${a}} \\times \\dfrac{u^{${n+1}}}{${n+1}} \\) :
+                        \\\\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${a * (n + 1)}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${n + 1} \\times ${a}}{${a * (n + 1)}}\\,u(t)^{${n}} = f(t) \\) ✓</em>`,
+                    f: (t) => Math.pow(a * t + b, n),
+                    F: (t) => Math.pow(a * t + b, n + 1) / (a * (n + 1))
+                };
+            },
+            // T2. k/(at+b) — primitive ln
+            () => {
+                let a = randInt(2, 4);
+                let b = randInt(1, 6);
+                let k = randInt(2, 6);
+                return {
+                    statement: `Soit \\( f \\) définie sur \\( I = \\left]-\\dfrac{${b}}{${a}}\,;+\\infty\\right[ \\) par : \\\\[ f(t) = \\dfrac{${k}}{${a}t + ${b}} \\\\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
+                    correction: `
+                        ${RAPPEL_AX_B}
+                        Sur \\( I \\), on a \\( ${a}t + ${b} > 0 \\) : la fonction \\( \\ln \\) peut donc s'appliquer. Puisque \\( \\ln'(x) = \\dfrac{1}{x} \\), une primitive de \\( t \\mapsto \\dfrac{1}{${a}t+${b}} \\) est \\( t \\mapsto \\dfrac{1}{${a}}\\ln(${a}t+${b}) \\). En multipliant par \\( ${k} \\) :
+                        \\\\[ F(t) = \\dfrac{${k}}{${a}}\\ln\\left(${a}t + ${b}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${k}}{${a}} \\times \\dfrac{${a}}{${a}t+${b}} = f(t) \\) ✓</em>`,
+                    f: (t) => (a * t + b > 0) ? k / (a * t + b) : NaN,
+                    F: (t) => (a * t + b > 0) ? (k / a) * Math.log(a * t + b) : NaN
+                };
+            },
+            // T3. k·e^(at+b)
+            () => {
+                let a = randInt(1, 3) * (Math.random() < 0.5 ? -1 : 1);
+                let b = randInt(-3, 3);
+                let k = randInt(2, 5) * (Math.random() < 0.5 ? -1 : 1);
+                let btex = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+                let core = `${a === 1 ? '' : a}t ${btex}`;
+                return {
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de la fonction exponentielle composée : \\\\[ f(t) = ${k}\\,e^{${core}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_AX_B}
+                        On pose \\( u(t) = ${core} \\), donc \\( u'(t) = ${a} \\). On écrit \\( f(t) = \\dfrac{${k}}{${a}} \\times ${a}\\,e^{u(t)} \\), forme \\( \\dfrac{${k}}{${a}}\\,u'e^{u} \\), de primitive \\( \\dfrac{${k}}{${a}}e^{u} \\) :
+                        \\\\[ F(t) = \\dfrac{${k}}{${a}}\\,e^{${core}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        ${a < 0 ? `<em>Lien physique : avec \\( a < 0 \\), c'est le modèle de la décroissance radioactive ou de la décharge d'un condensateur.</em>` : ``}`,
+                    f: (t) => k * Math.exp(a * t + b),
+                    F: (t) => (k / a) * Math.exp(a * t + b)
+                };
+            },
+            // T4. u'u^n avec u = t² + c
+            () => {
+                let c = randInt(-3, 3);
+                let n = randInt(2, 4);
+                let core = `t^{2} ${c >= 0 ? '+' : '-'} ${Math.abs(c)}`;
+                return {
+                    statement: `Reconnaître la forme \\( u'u^{n} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = 2t\\left(${core}\\right)^{${n}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = ${core} \\), donc \\( u'(t) = 2t \\) : le facteur \\( u' \\) est déjà présent !
+                        La forme \\( u'u^{${n}} \\) admet pour primitive \\( \\dfrac{u^{${n+1}}}{${n+1}} \\) :
+                        \\\\[ F(t) = \\dfrac{\\left(${core}\\right)^{${n+1}}}{${n+1}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${n + 1} \\times 2t}{${n + 1}}\\,u(t)^{${n}} = f(t) \\) ✓</em>`,
+                    f: (t) => 2 * t * Math.pow(t * t + c, n),
+                    F: (t) => Math.pow(t * t + c, n + 1) / (n + 1)
+                };
+            },
+            // T5. u'/u avec u = t² + pt + q (toujours positif)
+            () => {
+                let p = randInt(1, 2);
+                let q = (p === 1) ? randInt(1, 3) : randInt(2, 3);
+                let k = randInt(2, 4);
+                let core = `t^{2} + ${p}t + ${q}`;
+                return {
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\dfrac{${k}\\left(2t + ${p}\\right)}{${core}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = ${core} \\), donc \\( u'(t) = 2t + ${p} \\). Le discriminant de \\( u \\) vaut \\( ${p * p} - 4 \\times ${q} = ${p * p - 4 * q} < 0 \\) : \\( u(t) > 0 \\) pour tout \\( t \\), la forme \\( \\dfrac{u'}{u} \\) s'applique :
+                        \\\\[ F(t) = ${k}\\ln\\left(${core}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = ${k}\\,\\dfrac{u'(t)}{u(t)} = f(t) \\) ✓</em>`,
+                    f: (t) => k * (2 * t + p) / (t * t + p * t + q),
+                    F: (t) => k * Math.log(t * t + p * t + q)
+                };
+            },
+            // T6. u'/u² (n = -2)
+            () => {
+                let k = randInt(2, 5);
+                return {
+                    statement: `Reconnaître la forme \\( u'u^{n} \\) avec \\( n = -2 \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\dfrac{${2 * k}\\,t}{\\left(t^{2}+1\\right)^{2}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = t^{2}+1 \\), donc \\( u'(t) = 2t \\). Ici \\( f(t) = ${k}\\,u'(t)\\,u(t)^{-2} \\) : c'est la forme \\( u'u^{n} \\) avec \\( n = -2 \\), de primitive \\( \\dfrac{u^{-1}}{-1} = -\\dfrac{1}{u} \\) :
+                        \\\\[ F(t) = -\\dfrac{${k}}{t^{2}+1} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = -${k} \\times \\left(-\\dfrac{2t}{(t^{2}+1)^{2}}\\right) = f(t) \\) ✓</em>`,
+                    f: (t) => (2 * k * t) / Math.pow(t * t + 1, 2),
+                    F: (t) => -k / (t * t + 1)
+                };
+            },
+            // T7. u'e^u
+            () => {
+                let k = randInt(2, 6);
+                return {
+                    statement: `Reconnaître la forme \\( u'e^{u} \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\,e^{t^{2}} \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'e^{u} \\) admet pour primitive \\( e^{u} \\) :
+                        \\\\[ F(t) = \\dfrac{${k}}{2}\\,e^{t^{2}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${k}}{2} \\times 2t\\,e^{t^{2}} = f(t) \\) ✓</em>`,
+                    f: (t) => k * t * Math.exp(t * t),
+                    F: (t) => (k / 2) * Math.exp(t * t)
+                };
+            },
+            // T8. u'cos u
+            () => {
+                let k = randInt(2, 6);
+                return {
+                    statement: `Reconnaître la forme \\( u'\\cos u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\cos\\left(t^{2}\\right) \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'\\cos u \\) admet pour primitive \\( \\sin u \\) :
+                        \\\\[ F(t) = \\dfrac{${k}}{2}\\sin\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${k}}{2} \\times 2t\\cos(t^{2}) = f(t) \\) ✓</em>`,
+                    f: (t) => k * t * Math.cos(t * t),
+                    F: (t) => (k / 2) * Math.sin(t * t)
+                };
+            },
+            // T9. u'sin u
+            () => {
+                let k = randInt(2, 6);
+                return {
+                    statement: `Reconnaître la forme \\( u'\\sin u \\) et déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${k}\\,t\\sin\\left(t^{2}\\right) \\\\]`,
+                    correction: `
+                        ${RAPPEL_U}
+                        On pose \\( u(t) = t^{2} \\), donc \\( u'(t) = 2t \\) et \\( ${k}\\,t = \\dfrac{${k}}{2}\\,u'(t) \\). La forme \\( u'\\sin u \\) admet pour primitive \\( -\\cos u \\) :
+                        \\\\[ F(t) = -\\dfrac{${k}}{2}\\cos\\left(t^{2}\\right) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = -\\dfrac{${k}}{2} \\times 2t \\times \\left(-\\sin(t^{2})\\right) = f(t) \\) ✓</em>`,
+                    f: (t) => k * t * Math.sin(t * t),
+                    F: (t) => -(k / 2) * Math.cos(t * t)
+                };
+            },
+            // T10. cos²(ωt) par linéarisation
+            () => {
+                let w = randInt(1, 3);
+                let wt = w === 1 ? '' : w;
+                return {
+                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\cos^{2}\\left(${wt}t\\right) \\\\]`,
+                    correction: `
+                        ${RAPPEL_LIN}
+                        Étape 1 — Linéarisation : \\( \\cos^{2}(x) = \\dfrac{1+\\cos(2x)}{2} \\), donc \\( f(t) = \\dfrac{1+\\cos(${2 * w}t)}{2} \\).
+                        Étape 2 — Intégration terme à terme : une primitive de \\( \\dfrac{1}{2} \\) est \\( \\dfrac{t}{2} \\) ; avec \\( a = ${2 * w} \\neq 0 \\), une primitive de \\( \\dfrac{1}{2}\\cos(${2 * w}t) \\) est \\( \\dfrac{1}{2} \\times \\dfrac{1}{${2 * w}}\\sin(${2 * w}t) \\).
+                        \\\\[ F(t) = \\dfrac{t}{2} + \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Lien physique : la valeur moyenne de \\( \\cos^{2} \\) sur une période vaut \\( \\dfrac{1}{2} \\) — c'est la clé de la puissance active d'un dipôle en régime sinusoïdal.</em>`,
+                    f: (t) => Math.pow(Math.cos(w * t), 2),
+                    F: (t) => t / 2 + Math.sin(2 * w * t) / (4 * w)
+                };
+            },
+            // T11. sin²(ωt) par linéarisation
+            () => {
+                let w = randInt(1, 3);
+                let wt = w === 1 ? '' : w;
+                return {
+                    statement: `En linéarisant, déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = \\sin^{2}\\left(${wt}t\\right) \\\\]`,
+                    correction: `
+                        ${RAPPEL_LIN}
+                        Étape 1 — Linéarisation : \\( \\sin^{2}(x) = \\dfrac{1-\\cos(2x)}{2} \\), donc \\( f(t) = \\dfrac{1-\\cos(${2 * w}t)}{2} \\).
+                        Étape 2 — Intégration terme à terme : une primitive de \\( \\dfrac{1}{2} \\) est \\( \\dfrac{t}{2} \\) ; une primitive de \\( -\\dfrac{1}{2}\\cos(${2 * w}t) \\) est \\( -\\dfrac{1}{2} \\times \\dfrac{1}{${2 * w}}\\sin(${2 * w}t) \\).
+                        \\\\[ F(t) = \\dfrac{t}{2} - \\dfrac{\\sin\\left(${2 * w}t\\right)}{${4 * w}} + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{1}{2} - \\dfrac{${2 * w}\\cos(${2 * w}t)}{${4 * w}} = \\dfrac{1-\\cos(${2 * w}t)}{2} = f(t) \\) ✓</em>`,
+                    f: (t) => Math.pow(Math.sin(w * t), 2),
+                    F: (t) => t / 2 - Math.sin(2 * w * t) / (4 * w)
+                };
+            },
+            // T12. Condition initiale avec u'e^u
+            () => {
+                let y0 = randInt(1, 6);
+                let Cst = y0 - 1;
+                return {
+                    statement: `Déterminer l'unique primitive \\( F \\) sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = (2t+1)\\,e^{t^{2}+t} \\\\] qui vérifie la condition initiale \\( F(0) = ${y0} \\).`,
+                    correction: `
+                        ${RAPPEL_CI}
+                        ${RAPPEL_U}
+                        1. Forme générale : on pose \\( u(t) = t^{2}+t \\), donc \\( u'(t) = 2t+1 \\) (présent !). La forme \\( u'e^{u} \\) admet pour primitive \\( e^{u} \\) :
+                        \\\\[ F(t) = e^{t^{2}+t} + C \\\\]
+                        2. Condition initiale : \\( F(0) = e^{0} + C = 1 + C = ${y0} \\), donc \\( C = ${Cst} \\).
+                        \\\\[ F(t) = e^{t^{2}+t} ${Cst >= 0 ? '+' : '-'} ${Math.abs(Cst)} \\\\]`,
+                    f: (t) => (2 * t + 1) * Math.exp(t * t + t),
+                    F: (t) => Math.exp(t * t + t) + Cst
+                };
+            },
+            // T13. Polynôme + exponentielle affine
+            () => {
+                let a = randInt(2, 4);
+                let k = randInt(1, 5);
+                return {
+                    statement: `Déterminer les primitives sur \\(\\mathbb{R}\\) de : \\\\[ f(t) = ${a}t - ${k}\\,e^{-t} \\\\]`,
+                    correction: `
+                        <div class="pedagogy-box">
+                            <span class="pedagogy-title">Linéarité + forme f(at+b)</span>
+                            On traite séparément le terme polynomial et le terme exponentiel (ici \\( a = -1 \\), \\( b = 0 \\)).
+                        </div>
+                        - Primitive de \\( ${a}t \\) : \\( \\dfrac{${a}}{2}t^{2} \\)<br>
+                        - Primitive de \\( -${k}e^{-t} \\) : puisque \\( \\left(e^{-t}\\right)' = -e^{-t} \\), une primitive de \\( e^{-t} \\) est \\( -e^{-t} \\), donc celle de \\( -${k}e^{-t} \\) est \\( ${k}e^{-t} \\)<br>
+                        \\\\[ F(t) = \\dfrac{${a}}{2}t^{2} + ${k}e^{-t} + C \\quad (C \\in \\mathbb{R}) \\\\]`,
+                    f: (t) => a * t - k * Math.exp(-t),
+                    F: (t) => (a / 2) * t * t + k * Math.exp(-t)
+                };
+            },
+            // T14. k/t sur ]0;+∞[
+            () => {
+                let k = randInt(2, 8);
+                return {
+                    statement: `Soit \\( f \\) définie sur \\( I = \\left]0\,;+\\infty\\right[ \\) par : \\\\[ f(t) = \\dfrac{${k}}{t} \\\\] Déterminer les primitives de \\( f \\) sur \\( I \\).`,
+                    correction: `
+                        <div class="pedagogy-box">
+                            <span class="pedagogy-title">Fonction logarithme népérien (Terminale STI2D)</span>
+                            La fonction \\( \\ln \\) est la primitive de \\( t \\mapsto \\dfrac{1}{t} \\) sur \\( \\left]0\,;+\\infty\\right[ \\) qui s'annule en \\( 1 \\).
+                        </div>
+                        Par linéarité, une primitive de \\( f \\) est \\( t \\mapsto ${k}\\ln(t) \\) :
+                        \\\\[ F(t) = ${k}\\ln(t) + C \\quad (C \\in \\mathbb{R}) \\\\]
+                        <em>Vérification : \\( F'(t) = \\dfrac{${k}}{t} = f(t) \\) ✓</em>`,
+                    f: (t) => (t > 0) ? k / t : NaN,
+                    F: (t) => (t > 0) ? k * Math.log(t) : NaN
+                };
+            }
+        ];
+
         let currentExo = null;
+        let levelMode = 'all';
 
         const exerciseContent = document.getElementById('exercise-content');
         const newExoBtn = document.getElementById('newExoBtn');
@@ -669,8 +986,9 @@
                     let t = minT + (px / width) * (maxT - minT);
                     let y = func(t);
                     
-                    // Sécurité pour éviter les tracés infinis
-                    if (y > 100 || y < -100) continue;
+                    // Sécurité : sauter les valeurs non définies ou extrêmes
+                    // (isFinite coupe aussi les NaN hors domaine, ex. ln pour t < 0)
+                    if (!isFinite(y) || y > 100 || y < -100) { first = true; continue; }
 
                     let py = height / 2 - y * scaleY;
 
@@ -695,9 +1013,12 @@
             correctionModal.style.display = 'none';
             correctionBtn.style.display = 'inline-block';
 
-            // Choisir un exercice au hasard parmi les 25
-            const randomIndex = Math.floor(Math.random() * exercises.length);
-            currentExo = exercises[randomIndex]();
+            // Choisir un exercice au hasard dans le bassin du niveau sélectionné
+            const pool = (levelMode === 'prem') ? exercises
+                       : (levelMode === 'term') ? termExercises
+                       : exercises.concat(termExercises);
+            const randomIndex = Math.floor(Math.random() * pool.length);
+            currentExo = pool[randomIndex]();
 
             // Mettre à jour l'énoncé
             exerciseContent.innerHTML = currentExo.statement;
@@ -724,10 +1045,32 @@
             correctionModal.style.display = 'none';
         });
 
+        // Sélecteur de niveau (Première / Terminale STI2D / Tous)
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                levelMode = btn.dataset.level;
+                generateExercise();
+            });
+        });
+
+        // Modale Droits d'auteur
+        const copyrightModalEl = document.getElementById('copyrightModal');
+        document.getElementById('copyrightBtn').addEventListener('click', () => {
+            copyrightModalEl.style.display = 'flex';
+        });
+        document.getElementById('closeCopyright').addEventListener('click', () => {
+            copyrightModalEl.style.display = 'none';
+        });
+
         // Fermer la modale si on clique en dehors
         window.addEventListener('click', (e) => {
             if (e.target === correctionModal) {
                 correctionModal.style.display = 'none';
+            }
+            if (e.target === copyrightModalEl) {
+                copyrightModalEl.style.display = 'none';
             }
         });
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notion de Primitives - 1ère STI2D</title>
+    <title>Notion de Primitives - 1ère & Terminale STI2D</title>
     
     
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -112,6 +112,12 @@
 
     <h1>Notion de Primitives</h1>
 
+    <p style="text-align: center;">
+        <a href="index.html" style="color: var(--secondary-color); font-weight: bold; text-decoration: none; border: 1px solid var(--secondary-color); padding: 5px 12px; border-radius: 4px;">🗂️ Carte des ressources</a>
+        &nbsp;
+        <button id="copyrightBtn" style="background: transparent; color: var(--primary-color); border: 1px solid var(--primary-color); padding: 6px 12px; border-radius: 4px; font-size: 0.85em;">⚖️ Droits d'auteur</button>
+    </p>
+
     <div class="bo-section">
         <h2>1. Définition et Propriétés</h2>
         <p>Soit \( f \) une fonction définie sur un intervalle \( I \). Une <strong>primitive</strong> de \( f \) sur \( I \) est une fonction \( F \), dérivable sur \( I \), telle que pour tout \( x \in I \) :</p>
@@ -152,6 +158,24 @@
         </div>
     </div>
 
+    <div class="bo-section">
+        <h2>4. Pour aller plus loin : les formes composées (Terminale STI2D)</h2>
+        <p>En Terminale STI2D (spécialité physique-chimie et mathématiques), le tableau des primitives usuelles s'enrichit et l'on apprend à reconnaître des <strong>formes composées</strong> :</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+            <tr style="background: #e8f4f8;">
+                <th style="border: 1px solid #bdc3c7; padding: 8px;">Fonction \( f \)</th>
+                <th style="border: 1px solid #bdc3c7; padding: 8px;">Primitive \( F \)</th>
+            </tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( f(at+b) \) (connaissant une primitive \( F \) de \( f \))</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \dfrac{1}{a}F(at+b) + C \)</td></tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \dfrac{1}{x} \) sur \( ]0\,;\,+\infty[ \)</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \ln(x) + C \)</td></tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( u'(x)\,u(x)^n \) (\( n \) entier relatif, \( n \neq -1 \))</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \dfrac{u(x)^{n+1}}{n+1} + C \)</td></tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \dfrac{u'(x)}{u(x)} \) (avec \( u(x) > 0 \))</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \ln(u(x)) + C \)</td></tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( u'(x)\,e^{u(x)} \)</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( e^{u(x)} + C \)</td></tr>
+            <tr><td style="border: 1px solid #bdc3c7; padding: 8px;">\( u'(x)\,\cos(u(x)) \) &nbsp;/&nbsp; \( u'(x)\,\sin(u(x)) \)</td><td style="border: 1px solid #bdc3c7; padding: 8px;">\( \sin(u(x)) + C \) &nbsp;/&nbsp; \( -\cos(u(x)) + C \)</td></tr>
+        </table>
+        <p class="comment">Ces formes, la linéarisation de \( \cos^2 \) et \( \sin^2 \), le lien \( \int_a^b f(x)\,\text{d}x = F(b)-F(a) \) et l'application à la cinématique sont détaillés dans le <a href="COURS.html" style="color: var(--secondary-color); font-weight: bold;">cours complet (sections 5 à 11)</a>.</p>
+    </div>
+
     <div class="canvas-container">
         <h3>Simulation algorithmique : Méthode d'Euler</h3>
         <p>Approximation de la primitive de \( f(t) = \dfrac{1}{1+t^2} \) avec la condition initiale \( y(0) = 0 \).</p>
@@ -175,6 +199,32 @@
             <button id="drawBtn">Tracer l'approximation</button>
         </div>
     </div>
+
+    <!-- Modale Droits d'auteur -->
+    <div id="copyrightModal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow-y:auto; background-color:rgba(0,0,0,0.6);">
+        <div style="background:#fefefe; margin:5% auto; padding:30px; border:1px solid #888; width:85%; max-width:650px; border-radius:8px; position:relative;">
+            <span id="closeModal" style="color:#aaa; position:absolute; top:15px; right:20px; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2 style="margin-top:0;">⚖️ Droits d'Auteur et Licence d'Utilisation</h2>
+            <p><strong>Auteur :</strong> Yann Merdy (<a href="mailto:yann.merdy@gmail.com">yann.merdy@gmail.com</a>) - Mars 2026</p>
+            <p style="color:#e74c3c; font-weight:bold;">Licence d'Utilisation Non Commerciale</p>
+            <p>Ce code HTML/CSS/JavaScript ainsi que le contenu généré par l'application ("Notion de Primitives") sont la propriété intellectuelle exclusive de l'auteur, Yann Merdy.</p>
+            <h3>Conditions :</h3>
+            <ul style="line-height:1.6;">
+                <li><strong>Utilisation Privée et Éducative (Autorisée) :</strong> uniquement à des fins personnelles, éducatives et non lucratives.</li>
+                <li><strong>Utilisation Commerciale (Interdite) :</strong> toute utilisation, distribution ou reproduction à des fins commerciales est strictement interdite sans accord écrit préalable de l'auteur.</li>
+                <li><strong>Attribution :</strong> conserver la mention de l'auteur et la présente notice.</li>
+            </ul>
+            <p style="font-style:italic; font-size:0.9em;">Pour toute demande d'utilisation commerciale ou de licence spécifique, veuillez contacter l'auteur à l'adresse indiquée ci-dessus.</p>
+        </div>
+    </div>
+
+    <script>
+        // Modale Droits d'auteur
+        const cm1 = document.getElementById('copyrightModal');
+        document.getElementById('copyrightBtn').onclick = function() { cm1.style.display = 'block'; };
+        document.getElementById('closeModal').onclick = function() { cm1.style.display = 'none'; };
+        window.onclick = function(event) { if (event.target === cm1) cm1.style.display = 'none'; };
+    </script>
 
     <script>
         const canvas = document.getElementById('eulerCanvas');
@@ -275,19 +325,23 @@
             ctx.stroke();
         }
 
+        // La courbe approchée (rouge) et la solution exacte (vert) :
+        // NB : canvas ne résout pas les variables CSS ('var(--...)' y est invalide).
+        const colorApprox = '#e74c3c';
+
         function drawEuler(dt) {
             let t = 0;
             let y = 0; // Condition initiale y(0) = 0
             
             ctx.beginPath();
-            ctx.strokeStyle = 'var(--accent-color)';
+            ctx.strokeStyle = colorApprox;
             ctx.lineWidth = 2;
             ctx.moveTo(getX(t), getY(y));
 
             // Tracer les points et les segments
             while (t <= tMax) {
                 // Point courant
-                ctx.fillStyle = 'var(--accent-color)';
+                ctx.fillStyle = colorApprox;
                 ctx.arc(getX(t), getY(y), 3, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.moveTo(getX(t), getY(y));

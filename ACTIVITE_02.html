@@ -260,6 +260,7 @@
 <body>
 
     <div class="top-bar">
+        <a href="index.html" style="color: var(--primary-color); font-weight: bold; text-decoration: none; margin-right: auto; font-size: 0.9em;">🗂️ Carte des ressources</a>
         <button id="copyrightBtn" class="copyright-btn">Droits d'auteur</button>
     </div>
 
@@ -367,6 +368,16 @@
                 <div id="calcList"></div>
             </div>
         </div>
+    </div>
+
+    <div class="section-box">
+        <h2>Phase 4 : Et en Terminale STI2D ? (10 min)</h2>
+        <p>Cette méthode d'Euler, qui reconstruit \( F \) à partir de \( f \) et d'une condition initiale, annonce deux notions du programme de Terminale STI2D (spécialité physique-chimie et mathématiques) :</p>
+        <ul>
+            <li><strong>La méthode des rectangles :</strong> approximer \( \displaystyle\int_a^b f(t)\,\text{d}t \) par une somme du type \( \displaystyle\sum_{i=1}^{n} f(t_i)\,\Delta t_i \). Le pas \( \Delta t \) choisi dans la simulation joue exactement le même rôle : plus il est petit, plus l'approximation est fine.</li>
+            <li><strong>Le théorème fondamental :</strong> l'unique primitive \( F \) telle que \( F(a) = c \) s'écrit \( \displaystyle F(x) = c + \int_a^x f(t)\,\text{d}t \), et si l'on connaît une primitive \( F_0 \) de \( f \), alors \( \displaystyle\int_a^b f(t)\,\text{d}t = F_0(b) - F_0(a) \).</li>
+        </ul>
+        <p style="color: var(--secondary-color); font-weight: bold;">À retenir : condition initiale \( F(a) = c \) ⟷ constante d'intégration \( C \).</p>
     </div>
 
     <script>

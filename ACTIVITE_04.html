@@ -102,21 +102,44 @@
             max-width: 100%;
         }
         .error { color: #e74c3c; font-weight: bold; margin-top: 10px; text-align: center;}
+        .preset-btn { padding: 6px 10px; font-size: 0.85em; background-color: #16a085; }
+        .preset-btn:hover { background-color: #138d75; }
+        .cart-link {
+            display: inline-block; margin-bottom: 10px; color: #2c3e50;
+            font-weight: bold; text-decoration: none;
+            border: 1px solid #2c3e50; padding: 5px 12px; border-radius: 4px;
+        }
     </style>
 </head>
 <body>
 
     <h1>Méthode d'Euler : Famille de primitives</h1>
     
+    <a href="index.html" class="cart-link">🗂️ Carte des ressources</a>
+    
     <div class="intro">
         <p>Cette application permet de construire une approximation des fonctions $F$, primitives d'une fonction $f$, sur un intervalle $[a; b]$.</p>
         <p>En renseignant plusieurs valeurs pour la constante $c$ (telles que $F(a) = c$), vous observerez que les différentes primitives diffèrent toutes d'une constante.</p>
+        <p style="background:#eaf2f8; border-left:4px solid #3498db; padding:10px 14px; border-radius:4px; margin-top:10px;">
+            🎯 <strong>Terminale STI2D :</strong> essayez les formes composées $u'\,f(u)$ du programme avec les boutons d'exemples ci-dessous, par exemple
+            $f(x) = 2x\cos(x^2)$ (primitive : $\sin(x^2) + C$) ou $f(x) = 2x\,e^{x^2}$ (primitive : $e^{x^2} + C$).
+        </p>
     </div>
 
     <div class="panel controls">
         <div class="control-group">
             <label for="func">$f(x) =$</label>
             <input type="text" id="func" value="x" placeholder="Ex: x, sin(x), x^2-1">
+        </div>
+        <div class="control-group">
+            <label>Exemples :</label>
+            <button class="preset-btn" onclick="setPreset('x', 0, 5, 0.5, '-2, 0, 2')" title="Fonction identité">x</button>
+            <button class="preset-btn" onclick="setPreset('x^2', 0, 3, 0.25, '-2, 0, 2')" title="Polynôme">x^2</button>
+            <button class="preset-btn" onclick="setPreset('cos(x)', 0, 12, 0.2, '-1, 0, 1')" title="Cosinus">cos(x)</button>
+            <button class="preset-btn" onclick="setPreset('e^(-x)', 0, 5, 0.1, '-1, 0, 1')" title="Décroissance radioactive / condensateur">e^(-x)</button>
+            <button class="preset-btn" onclick="setPreset('2*x*cos(x^2)', 0, 2.5, 0.05, '-0.5, 0, 0.5')" title="Terminale STI2D : forme u'·cos(u) — primitive sin(x²)+C">2x·cos(x²)</button>
+            <button class="preset-btn" onclick="setPreset('2*x*e^(x^2)', 0, 1.5, 0.05, '0, 1, 2')" title="Terminale STI2D : forme u'·e^u — primitive e^(x²)+C">2x·e^(x²)</button>
+            <button class="preset-btn" onclick="setPreset('2*x*(x^2+1)^2', 0, 2, 0.1, '0, 1, 2')" title="Terminale STI2D : forme u'·u^n — primitive (x²+1)³/3+C">2x·(x²+1)²</button>
         </div>
         <div class="control-group">
             <label for="a">$a =$</label>
@@ -158,6 +181,17 @@
     <script>
         // Palette de couleurs pour les différentes courbes
         const couleurs = ['#2980b9', '#e74c3c', '#27ae60', '#8e44ad', '#f39c12', '#16a085', '#d35400', '#2c3e50'];
+
+        // Presets d'exemples (dont formes u'f(u) du programme de Terminale STI2D)
+        function setPreset(func, a, b, h, c) {
+            document.getElementById('func').value = func;
+            document.getElementById('a').value = a;
+            document.getElementById('b').value = b;
+            document.getElementById('h').value = h;
+            document.getElementById('c').value = c;
+            executerEuler();
+        }
+        window.setPreset = setPreset;
 
         function arrondir(valeur, decimales = 4) {
             const facteur = Math.pow(10, decimales);

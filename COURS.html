@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cours Complet : Les Primitives</title>
+    <title>Cours Complet : Les Primitives (1ère & Terminale STI2D)</title>
     
     <script>
         window.MathJax = {
@@ -162,7 +162,12 @@
         <button onclick="document.body.classList.toggle('high-contrast')">Haut Contraste</button>
     </div>
 
-    <h1>Cours Complet : Les Primitives</h1>
+    <h1>Cours Complet : Les Primitives (1ère &amp; Terminale STI2D)</h1>
+
+    <p style="background-color: var(--surface-color); border: 1px solid var(--border-color); border-left: 5px solid var(--heading-color); padding: 0.8rem 1.2rem; border-radius: 0 8px 8px 0;">
+        🗂️ <a href="index.html" style="color: var(--heading-color); font-weight: bold;">Retour à la carte des ressources</a>
+        &nbsp;·&nbsp; 📖 Sections 5 à 11 : programme officiel de <strong>Terminale STI2D</strong> (spécialité physique-chimie et mathématiques, BOEN n°8 du 25 juillet 2019) : primitives des fonctions usuelles et de leurs composées, linéarisation de cos² et sin², lien primitive-intégrale, cinématique.
+    </p>
 
     <h2>1. L'intuition (Pour bien démarrer)</h2>
     <p>En physique, si vous connaissez la position d'une voiture à chaque instant, vous pouvez calculer sa vitesse en dérivant. La <strong>primitive</strong>, c'est l'opération inverse. Si on vous donne la vitesse de la voiture, trouver la primitive revient à retrouver sa position d'origine.</p>
@@ -219,11 +224,11 @@
         <p id="random-Fx">Alors sa primitive est $F(x) = x^3 + x^2 - 5x + C$</p>
     </div>
 
-    <button id="btnTerm" class="level-btn">🔓 Classe Terminale et au delà</button>
+    <button id="btnTerm" class="level-btn">🔓 Terminale STI2D (spécialité PCM)</button>
 
     <div id="advancedSections">
-        <h2>5. Formules Usuelles (Les outils de base)</h2>
-        <p>Le tableau s'élargit en Terminale avec les fonctions inverses, racines, exponentielles et trigonométriques :</p>
+        <h2>5. Formules Usuelles (Les outils de base de Terminale)</h2>
+        <p>Le tableau s'élargit en Terminale STI2D avec la fonction inverse, l'exponentielle et les fonctions trigonométriques :</p>
         <table>
             <thead>
                 <tr>
@@ -233,6 +238,7 @@
             </thead>
             <tbody>
                 <tr><td>$x^n$ ($n \in \mathbb{N}$)</td><td>$\frac{x^{n+1}}{n+1} + C$</td></tr>
+                <tr><td>$\frac{1}{x}$ (sur $]0\,;\,+\infty[$)</td><td>$\ln(x) + C$</td></tr>
                 <tr><td>$\frac{1}{x^n}$ ($n \geq 2$)</td><td>$-\frac{1}{(n-1)x^{n-1}} + C$</td></tr>
                 <tr><td>$\frac{1}{\sqrt{x}}$</td><td>$2\sqrt{x} + C$</td></tr>
                 <tr><td>$e^x$</td><td>$e^x + C$</td></tr>
@@ -240,9 +246,47 @@
                 <tr><td>$\sin(x)$</td><td>$-\cos(x) + C$</td></tr>
             </tbody>
         </table>
+        <div class="definition-box">
+            <h3>À retenir (Terminale STI2D)</h3>
+            <p>La fonction $\ln$ est <strong>la</strong> primitive de $x \mapsto \frac{1}{x}$ sur $]0\,;\,+\infty[$ qui s'annule en $1$. C'est le seul « nouveau » logarithme du programme : il sert pour les primitives de $\frac{u'}{u}$ (voir section 7), pour la demi-vie radioactive et le calcul de pH en physique-chimie.</p>
+        </div>
 
-        <h2>6. Fonctions Composées</h2>
-        <p>Il faut désormais repérer la présence d'une fonction $u(x)$ et de sa dérivée $u'(x)$ au sein du calcul :</p>
+        <h2>6. Primitives de $x \mapsto f(ax+b)$ (Terminale STI2D)</h2>
+        <p>Le programme de Terminale STI2D demande de savoir <strong>calculer des primitives de fonctions de la forme $x \mapsto f(ax+b)$</strong>, connaissant une primitive $F$ de $f$ :</p>
+        <div class="theorem-box">
+            <h3>Théorème (primitive d'une fonction affine composée)</h3>
+            <p>Si $F$ est une primitive de $f$ sur un intervalle $I$, alors pour tous réels $a \neq 0$ et $b$, une primitive sur $I$ de la fonction $x \mapsto f(ax+b)$ est :</p>
+            $$x \mapsto \frac{1}{a}F(ax+b)$$
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fonction $f(x)$</th>
+                    <th>Primitives $F(x)$</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>$(ax+b)^n$ ($n \in \mathbb{N}$)</td><td>$\frac{(ax+b)^{n+1}}{a(n+1)} + C$</td></tr>
+                <tr><td>$\frac{1}{ax+b}$ (intervalle où $ax+b &gt; 0$)</td><td>$\frac{1}{a}\ln(ax+b) + C$</td></tr>
+                <tr><td>$e^{ax+b}$</td><td>$\frac{1}{a}e^{ax+b} + C$</td></tr>
+                <tr><td>$\cos(ax+b)$</td><td>$\frac{1}{a}\sin(ax+b) + C$</td></tr>
+                <tr><td>$\sin(ax+b)$</td><td>$-\frac{1}{a}\cos(ax+b) + C$</td></tr>
+            </tbody>
+        </table>
+        <div class="definition-box">
+            <h3>Exemple corrigé</h3>
+            <p>Soit $f(x) = (3x-1)^4$. On reconnaît $u(x) = 3x-1$, donc $u'(x) = 3$ :</p>
+            $$f(x) = \frac{1}{3} \times 3(3x-1)^4 = \frac{1}{3}\,u'(x)\,u(x)^4$$
+            <p>Une primitive est donc $F(x) = \frac{1}{3} \times \frac{(3x-1)^5}{5} = \frac{(3x-1)^5}{15} + C$. <em>Vérification : $F'(x) = \frac{5 \times 3(3x-1)^4}{15} = (3x-1)^4$ ✓</em></p>
+        </div>
+
+        <h2>7. Fonctions Composées : formes $u'(x)\,f(u(x))$ (Terminale STI2D)</h2>
+        <div class="theorem-box">
+            <h3>Cas général (primitive de $u' f(u)$)</h3>
+            <p>Si $u$ est dérivable sur un intervalle $I$ et si $F$ est une primitive de $f$, alors une primitive sur $I$ de la fonction $x \mapsto u'(x) \times f(u(x))$ est :</p>
+            $$x \mapsto F(u(x))$$
+        </div>
+        <p>La méthode consiste à <strong>repérer une fonction $u$ et la présence de sa dérivée $u'$</strong> (éventuellement à une constante multiplicative près). Les formes attendues au programme de Terminale STI2D sont :</p>
         <table>
             <thead>
                 <tr>
@@ -251,13 +295,62 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>$u'(x) \cdot u(x)^n$</td><td>$\frac{u(x)^{n+1}}{n+1} + C$</td></tr>
-                <tr><td>$\frac{u'(x)}{u(x)}$</td><td>$\ln(|u(x)|) + C$</td></tr>
+                <tr><td>$u'(x) \cdot u(x)^n$ ($n$ entier relatif, $n \neq -1$)</td><td>$\frac{u(x)^{n+1}}{n+1} + C$</td></tr>
+                <tr><td>$u'(x) \cdot \cos(u(x))$</td><td>$\sin(u(x)) + C$</td></tr>
+                <tr><td>$u'(x) \cdot \sin(u(x))$</td><td>$-\cos(u(x)) + C$</td></tr>
                 <tr><td>$u'(x) \cdot e^{u(x)}$</td><td>$e^{u(x)} + C$</td></tr>
+                <tr><td>$\dfrac{u'(x)}{u(x)}$ ($u(x) &gt; 0$)</td><td>$\ln(u(x)) + C$</td></tr>
+                <tr><td>$\dfrac{u'(x)}{u(x)^2}$</td><td>$-\dfrac{1}{u(x)} + C$</td></tr>
             </tbody>
         </table>
+        <div class="definition-box">
+            <h3>Exemples corrigés</h3>
+            <p>① $f(x) = 2x\,(x^2+3)^4$ : poser $u(x) = x^2+3$, donc $u'(x) = 2x$ (présent !). Forme $u'u^4$ :</p>
+            $$F(x) = \frac{(x^2+3)^5}{5} + C$$
+            <p>② $f(x) = \dfrac{2x+1}{x^2+x+1}$ : poser $u(x) = x^2+x+1$, donc $u'(x) = 2x+1$. Forme $\dfrac{u'}{u}$ :</p>
+            $$F(x) = \ln(x^2+x+1) + C$$
+            <p>③ $f(x) = 4x\,\cos(x^2)$ : poser $u(x) = x^2$, $u'(x) = 2x$ et $4x = 2 \times 2x$. Forme $2\,u'\cos u$ :</p>
+            $$F(x) = 2\sin(x^2) + C$$
+        </div>
 
-        <h2>7. Laboratoire Interactif : Lien entre Primitive et Intégrale</h2>
+        <h2>8. Linéarisation : primitives de $\cos^2$ et $\sin^2$ (Terminale STI2D)</h2>
+        <p>Dans le chapitre « Nombres complexes » de Terminale STI2D, les formules d'addition et de duplication permettent de <strong>linéariser</strong> $\cos^2$ et $\sin^2$ — le programme demande explicitement une « application aux calculs de primitives » :</p>
+        $$\cos^2(x) = \frac{1+\cos(2x)}{2} \qquad \qquad \sin^2(x) = \frac{1-\cos(2x)}{2}$$
+        <div class="definition-box">
+            <h3>Exemples corrigés</h3>
+            <p>① Primitive de $t \mapsto \cos^2(3t)$ : on linéarise, $\cos^2(3t) = \frac{1+\cos(6t)}{2}$, puis on intègre terme à terme (section 6 avec $a = 6$) :</p>
+            $$F(t) = \frac{t}{2} + \frac{\sin(6t)}{12} + C$$
+            <p>② Primitive de $t \mapsto \sin^2(\omega t)$ (avec $\omega &gt; 0$) :</p>
+            $$F(t) = \frac{t}{2} - \frac{\sin(2\omega t)}{4\omega} + C$$
+        </div>
+        <p><strong>Lien physique :</strong> la valeur moyenne de $\cos^2$ ou de $\sin^2$ sur une période vaut $\frac{1}{2}$ : c'est ce qui explique le facteur $\frac{1}{2}$ (ou $\frac{\sqrt{2}}{2}$ en valeur efficace) dans la puissance active d'un dipôle en régime sinusoïdal.</p>
+
+        <h2>9. Primitive et intégrale : le théorème fondamental (Terminale STI2D)</h2>
+        <div class="theorem-box">
+            <h3>Intégrale et primitive</h3>
+            <p>Soit $f$ une fonction continue sur un intervalle contenant $a$ et $b$, et $F$ une primitive de $f$ :</p>
+            $$\int_a^b f(x)\,\text{d}x = F(b) - F(a)$$
+            <p>De plus, la fonction $x \mapsto \int_a^x f(t)\,\text{d}t$ (intégrale dépendant de sa borne supérieure) est <strong>la primitive de $f$ qui s'annule en $a$</strong> : en distinguant le statut du paramètre $a$, de la variable $x$ et de la variable muette $t$.</p>
+        </div>
+        <ul>
+            <li>Cas $a &gt; b$ : $\displaystyle\int_a^b f(x)\,\text{d}x = -\int_b^a f(x)\,\text{d}x$.</li>
+            <li><strong>Valeur moyenne</strong> de $f$ sur $[a\,;b]$ : $\displaystyle f_{\text{moy}} = \frac{1}{b-a}\int_a^b f(x)\,\text{d}x$.</li>
+            <li>Pour $f$ positive, $\int_a^b f(x)\,\text{d}x$ est l'<strong>aire sous la courbe</strong> entre $a$ et $b$ ; la méthode des rectangles l'approche par $\sum f(x_i)\Delta x_i$ (voir activité 2).</li>
+            <li><strong>Capacités attendues :</strong> calculer l'intégrale d'une fonction sur $[a\,;b]$, une valeur moyenne, une aire sous une courbe ou entre deux courbes.</li>
+        </ul>
+
+        <h2>10. Application : la primitive en cinématique (lien physique)</h2>
+        <p>Le programme de Terminale STI2D demande de « <strong>remobiliser la notion de primitive dans le cadre de la cinématique</strong> étudiée en physique ». Position $x(t)$, vitesse $v(t)$ et accélération $a(t)$ sont reliées par la dérivation :</p>
+        $$v(t) = x'(t) \qquad \qquad a(t) = v'(t)$$
+        <p>Retrouver la vitesse depuis l'accélération, ou la position depuis la vitesse, c'est donc <strong>calculer des primitives</strong> ; la constante d'intégration est fixée par les conditions initiales.</p>
+        <div class="definition-box">
+            <h3>Exemple corrigé</h3>
+            <p>Un mobile a une accélération $a(t) = 6t$ (en $\text{m·s}^{-2}$), une vitesse $v(0) = 2$ $\text{m·s}^{-1}$ et une position $x(0) = 5$ m.</p>
+            <p>① $v$ est une primitive de $a$ : $v(t) = 3t^2 + k$. Comme $v(0) = 2$, on obtient $k = 2$, donc $v(t) = 3t^2 + 2$.</p>
+            <p>② $x$ est une primitive de $v$ : $x(t) = t^3 + 2t + k'$. Comme $x(0) = 5$, on obtient $k' = 5$, donc $x(t) = t^3 + 2t + 5$.</p>
+        </div>
+
+        <h2>11. Laboratoire Interactif : Lien entre Primitive et Intégrale</h2>
         <p>Même si une fonction a une équation extrêmement complexe, <strong>elle possède toujours une primitive si elle est continue</strong>. Cette primitive correspond à l'aire sous la courbe accumulée depuis un point de départ.</p>
         <p><strong>Instruction :</strong> Cliquez sur "Générer une fonction complexe" pour créer une nouvelle fonction aléatoire. Survolez ensuite le graphique : la zone colorée calcule numériquement l'intégrale (la primitive $F(x)$) en temps réel.</p>
 
@@ -288,7 +381,7 @@
     <div class="modal-content">
         <span class="close-modal">&times;</span>
         <h2>⚖️ Droits d'Auteur et Licence d'Utilisation</h2>
-        <p><strong>Auteur :</strong> Yann Merdy (<a href="mailto:yann.merdy@gmail.com">yann.merdy@gmail.com</a>) - Mars 2026</p>
+        <p><strong>Auteur :</strong> Yann Merdy (<a href="mailto:yann.merdy@gmail.com">yann.merdy@gmail.com</a>) - Mars 2026 · Mise à jour Terminale STI2D : décembre 2026</p>
         
         <h3>Licence d'Utilisation Non Commerciale</h3>
         <p>Ce code HTML/CSS/JavaScript ainsi que le contenu généré par l'application ("Cours Complet : Les Primitives") sont la propriété intellectuelle exclusive de l'auteur, Yann Merdy.</p>
@@ -359,7 +452,7 @@
     btnTerm.addEventListener('click', () => {
         if (advancedSections.style.display === 'none' || advancedSections.style.display === '') {
             advancedSections.style.display = 'block';
-            btnTerm.innerHTML = '🔒 Masquer la section Terminale et au delà';
+            btnTerm.innerHTML = '🔒 Masquer la section Terminale STI2D';
             btnTerm.style.backgroundColor = 'var(--text-color)';
             
             if (!isTerminaleInitialized) {
@@ -368,7 +461,7 @@
             }
         } else {
             advancedSections.style.display = 'none';
-            btnTerm.innerHTML = '🔓 Classe Terminale et au delà';
+            btnTerm.innerHTML = '🔓 Terminale STI2D (spécialité PCM)';
             btnTerm.style.backgroundColor = 'var(--accent-color)';
         }
     });
